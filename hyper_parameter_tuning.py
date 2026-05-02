@@ -84,7 +84,7 @@ print("Best params:", random_best_params)
 print("Test Accuracy:", round(random_accuracy, 4))
 
 
-# optuna is smarter - it learns from past trials and focuses on promising regions 
+# optuna is smarter it learns from past trials and focuses on promising regions 
 def objective(trial):
     n_estimators = trial.suggest_int("n_estimators", 50, 800)
     max_depth = trial.suggest_int("max_depth", 3, 60)
