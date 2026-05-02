@@ -29,7 +29,6 @@ scaler = StandardScaler()
 x_train = scaler.fit_transform(x_train)
 x_test = scaler.transform(x_test)
 
-# keeping the param grid small so grid search doesn't take forever
 param_grid = {
     "n_estimators": [50, 100, 200,300,500,600],
     "max_depth": [3, 5, 10,20,30,40,50],
@@ -56,7 +55,7 @@ print("Best params:", grid_best_params)
 print("Test Accuracy:", round(grid_accuracy, 4))
 
 
-# random search tries random combinations instead of all of them, so it's faster
+# random search tries random combinations instead of all of them so its faster
 param_dist = {
     "n_estimators": [50, 100, 200, 300,500,600],
     "max_depth": [3, 5, 10, 20,30,40,50],
@@ -85,7 +84,7 @@ print("Best params:", random_best_params)
 print("Test Accuracy:", round(random_accuracy, 4))
 
 
-# optuna is smarter - it learns from past trials and focuses on promising regions
+# optuna is smarter - it learns from past trials and focuses on promising regions 
 def objective(trial):
     n_estimators = trial.suggest_int("n_estimators", 50, 800)
     max_depth = trial.suggest_int("max_depth", 3, 60)
@@ -98,7 +97,6 @@ def objective(trial):
         random_state=42
     )
 
-    # using cross val score so optuna evaluates properly and doesn't just overfit to one split
     score = cross_val_score(model, x_train, y_train, cv=3, n_jobs=-1).mean()
     return score
 
@@ -106,7 +104,7 @@ print("\nRunning Optuna...")
 start = time.time()
 
 study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=42))
-# 20 trials is enough for this dataset - no need to run 200 here
+
 study.optimize(objective, n_trials=200, n_jobs=-1)
 optuna_time = time.time() - start
 
@@ -120,7 +118,6 @@ print("Best params:", optuna_best_params)
 print("Test Accuracy:", round(optuna_accuracy, 4))
 
 
-# optuna visualizations - same ones from before
 from optuna.visualization import (
     plot_optimization_history,
     plot_param_importances,
@@ -145,7 +142,7 @@ plot_contour(study).show()
 plot_param_importances(study).show()
 
 
-# final comparison bar chart
+# comparison bar chart
 methods = ["Grid Search CV", "Random Search CV", "Optuna (TPE)"]
 accuracies = [grid_accuracy, random_accuracy, optuna_accuracy]
 times = [grid_time, random_time, optuna_time]
